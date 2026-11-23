@@ -1,0 +1,60 @@
+{
+  "id": "pentra-sentius-foundry-vtt",
+  "title": "Pentra: Sentius",
+  "description": "The Sentius fantasy setting for Pentra: Five-Dice Engine: ancient portals, nine ancestries, active deities, and two roads to magic (Arcane and Divine) with 132 buildable powers. Requires the Pentra: Five-Dice Engine Core system.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "url": "https://github.com/millerrichd/pentra-sentius-foundry-vtt",
+  "manifest": "https://raw.githubusercontent.com/millerrichd/pentra-sentius-foundry-vtt/refs/heads/main/module.json",
+  "download": "https://github.com/millerrichd/pentra-sentius-foundry-vtt/archive/refs/heads/main.zip",
+  "authors": [
+    {
+      "name": "Richard Miller",
+      "discord": "turtletopgames"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "pentra-core-foundry-vtt",
+        "type": "system",
+        "manifest": "https://raw.githubusercontent.com/millerrichd/pentra-core-foundry-vtt/refs/heads/main/system.json",
+        "compatibility": {
+          "minimum": "0.5.3"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "css/sentius.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [
+    { "name": "ancestries", "label": "Sentius Ancestries", "path": "packs/ancestries", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "hindrances", "label": "Sentius Hindrances", "path": "packs/hindrances", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "talents", "label": "Sentius Talents", "path": "packs/talents", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "armor", "label": "Sentius Armor", "path": "packs/armor", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "weapons", "label": "Sentius Weapons", "path": "packs/weapons", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "field-kits", "label": "Sentius Field Kits", "path": "packs/field-kits", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "vehicles", "label": "Sentius Vehicles", "path": "packs/vehicles", "type": "Actor", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
+  ],
+  "packFolders": [
+    {
+      "name": "Pentra Sentius",
+      "sorting": "m",
+      "packs": ["ancestries", "hindrances", "talents", "armor", "weapons", "field-kits", "vehicles"]
+    }
+  ]
+}
