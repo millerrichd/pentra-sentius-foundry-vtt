@@ -4,7 +4,7 @@
  */
 import { PENTRA } from "./core.js";
 import { MODULE, SENTIUS, POWER_SKILLS } from "./config.js";
-import { stepDie, skillOpen } from "./rules.js";
+import { skillOpen } from "./rules.js";
 import { expireEnchantments } from "./enchant.js";
 
 const loc = key => game.i18n.localize(key);
@@ -18,18 +18,9 @@ export function onRollCheck(actor, ctx) {
   ctx.parts.push(`${fmt("SENTIUS.Enchant.HitPart", { name: spec.weapon.name })} +${SENTIUS.enchantBonus}`);
 }
 
-/** pentraRest: a night of rest recovers all lost Drain, and the dawn ends temporary enchantments. */
+/** pentraRest: the dawn ends temporary enchantments. (Lost Drain comes back in the core's rest.) */
 export async function onRest(actor) {
   await expireEnchantments(actor);
-  const drain = actor.system.drainDie;
-  if (!drain || drain.value >= drain.max) return;
-  await actor.update({ "system.drainDie.value": drain.max }, { pentraMechanic: true });
-  return ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="pentra chat-card"><p><i class="fa-solid fa-moon"></i> ${fmt("SENTIUS.Drain.Rested", {
-      name: foundry.utils.escapeHTML(actor.name), die: `d${drain.max}`
-    })}</p></div>`
-  });
 }
 
 /**
@@ -50,20 +41,6 @@ export function onPreUpdateActor(actor, changed, options, userId) {
     actor.sheet?.render();
     return false;
   }
-}
-
-/** Drain Die: centering for 10 minutes recovers one die size (p. 8). */
-export async function center(actor) {
-  const { value, max } = actor.system.drainDie;
-  if (value >= max) return ui.notifications.info(fmt("SENTIUS.Drain.Full", { name: actor.name }));
-  const next = Math.min(stepDie(value, 1), max);
-  await actor.update({ "system.drainDie.value": next }, { pentraMechanic: true });
-  return ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="pentra chat-card"><p><i class="fa-solid fa-spa"></i> ${fmt("SENTIUS.Drain.Centered", {
-      name: foundry.utils.escapeHTML(actor.name), from: value ? `d${value}` : "0", to: `d${next}`
-    })}</p></div>`
-  });
 }
 
 export function registerCheckHooks() {

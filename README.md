@@ -27,12 +27,14 @@ npm run unpack       # pull compendium edits made in Foundry back into src/packs
 
 | Rule | How it works in Foundry |
 | --- | --- |
-| **Power attribute** | A sixth attribute on every character and NPC. It counts toward the 5 creation points like any other. |
-| **Skills** | **Occult** (Knowledge), plus 22 Power skills: 7 **Of Arcane** (Communication, Creation, Detection, Illusion, Mechanisms, Movement, Protection), 8 **Of Combined** (Air, Earth, Fire, Illumination, Lore, Symbols, Transformation, Water) and 7 **Of Deity** (Body, Fauna, Flora, Mind, Paths, Planar, Spirit). **Driving, Piloting, Electronics and Hacking are removed.** |
+| **Power attribute** | The core's sixth attribute (core v0.12). It counts toward the 5 creation points like any other. |
+| **Skills** | 22 Power skills (Occult is a core skill): 7 **Of Arcane** (Communication, Creation, Detection, Illusion, Mechanisms, Movement, Protection), 8 **Of Combined** (Air, Earth, Fire, Illumination, Lore, Symbols, Transformation, Water) and 7 **Of Deity** (Body, Fauna, Flora, Mind, Paths, Planar, Spirit). **Driving, Piloting, Electronics and Hacking are removed.** |
 | **Power talents** | **Powers: Arcane** opens Of Arcane + Of Combined; **Powers: Divine** opens Of Deity + Of Combined. Only one per character (a hard rule, GM included). The Skills tab shows only the Power skills the talent opens, and players can only raise those. |
-| **Drain Die** | Always shown (base d8; **Controlled Power** / **Improved Controlled Power** raise it, **Uncontrolled Power** lowers it). **Center** (Powers tab, or **Short Downtime**) recovers one size. A **Camp** or **Day of rest** recovers it all. |
+| **Drain Die** | A core trait since core 0.6.0, along with Centering, night-rest recovery and the Controlled/Uncontrolled Power talents and hindrance (core compendiums). **Center** on the Powers tab is the core's Centering. |
+| **Breaching powers** | Sentius v0.8: Vacuum, Earthen Spikes, Fire Bolt, Fireball, Shock Bolt, Lightning Arc and Water Bolt can be **Breaching** (10 CP), which gets through hardened armor; Mockery can't. **Mystic Armor** can be **Hardened** (10 CP), which only Breaching weapons get through; the card says so, since power armor is applied by hand. |
 | **Casting** | **Powers tab → Build a Power** opens the builder. Pick a power and one option from each group; Construction Points, TN (9 + 1 per started 10 CP: 1–10 CP is TN 10 … 41–50 is TN 14), drain range, the roll and the odds update as you go. Casting rolls Power + skill through the core check (Edge, advantage and statuses all apply), then makes the Drain Die usage check. The chat card lists the effect with buttons: **Apply damage** (armor applies; Mockery ignores it), **Heal** (Cauterize then burns for 1 wound), and **Resist** (a flat check against 12 with the power's modifier). **Save build** keeps a configured power on the Powers tab for one-click casting. |
 | **Powers** | All 132 powers (pp. 10–33), six per skill. Skill rank 1 unlocks A-rated powers, rank 2 A–B … rank 6 A–F; locked powers show a lock. |
+| **NPC casters** | The NPC sheet's **Powers** tab is the same as a character's. An NPC has no Power talent, so the GM picks its tradition there: Arcane, Divine, or **Combined only** (Of Combined skills alone, for creatures like the Bestiary's dragons). Its Power skills go on the Stats tab (show all skills); the Drain Die's current and maximum size are set on the tab, with Centering and a Night's Rest. Needs core 0.7.0. |
 | **Deities** | A Powers: Divine character picks their deity on the Powers tab (Balcu, Bregaid, Dithne, Fioleen, Fodar, Gaveen, Guangal, Niagit, Teva); the tab shows their titles and key takeaways. |
 | **Ancestries** | Calari (Charm or Finesse, asked when added), Caldien (Charm), Conzun (Finesse), Eltari (Finesse), Maupin (Might), Palynid (Intellect), Satyr (Knowledge), Talmac (Intellect), Tarnik (Might). |
 | **Languages** | Adding an ancestry names the native language for it (Arni, Eltarus, Lynid, Maupinese, Panmin, Plisk, Talmanen; rank 4) and grants **Eltarus at 3** for free, unless Eltarus is already native (Eltari, Caldien, Calari). |
@@ -44,7 +46,7 @@ npm run unpack       # pull compendium edits made in Foundry back into src/packs
 
 ## Compendiums
 
-Sentius Ancestries, Hindrances (Uncontrolled Power), Talents, Armor, Weapons (Melee and Ranged folders), Field Kits, Vehicles.
+Sentius Ancestries, Talents, Armor, Weapons (Melee and Ranged folders), Field Kits, Vehicles.
 
 ## Rules interpretations
 
@@ -74,7 +76,7 @@ Small, generic additions to the core system, so it could support this module:
 | A `free` flag on language entries: no creation-point cost | Eltarus at 3 for everyone |
 | `Rolls.cityActivity`: a city activity needs the day's lifestyle and uses it up | Enchanting |
 
-The module also uses the existing core hooks `pentraRollCheck` (enchanted weapons +1) and `pentraRest` (recover Drain, end enchantments).
+The module also uses the existing core hooks `pentraRollCheck` (enchanted weapons +1) and `pentraRest` (end enchantments; the core recovers Drain).
 
 ## Project layout
 

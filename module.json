@@ -2,7 +2,7 @@
   "id": "pentra-sentius-foundry-vtt",
   "title": "Pentra: Sentius",
   "description": "The Sentius fantasy setting for Pentra: Five-Dice Engine: ancient portals, nine ancestries, active deities, and two roads to magic (Arcane and Divine) with 132 buildable powers. Requires the Pentra: Five-Dice Engine Core system.",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -23,7 +23,7 @@
         "type": "system",
         "manifest": "https://raw.githubusercontent.com/millerrichd/pentra-core-foundry-vtt/refs/heads/main/system.json",
         "compatibility": {
-          "minimum": "0.5.3"
+          "minimum": "0.7.0"
         }
       }
     ]
@@ -43,7 +43,6 @@
   ],
   "packs": [
     { "name": "ancestries", "label": "Sentius Ancestries", "path": "packs/ancestries", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "hindrances", "label": "Sentius Hindrances", "path": "packs/hindrances", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "talents", "label": "Sentius Talents", "path": "packs/talents", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "armor", "label": "Sentius Armor", "path": "packs/armor", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "weapons", "label": "Sentius Weapons", "path": "packs/weapons", "type": "Item", "system": "pentra-core-foundry-vtt", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
@@ -54,7 +53,7 @@
     {
       "name": "Pentra Sentius",
       "sorting": "m",
-      "packs": ["ancestries", "hindrances", "talents", "armor", "weapons", "field-kits", "vehicles"]
+      "packs": ["ancestries", "talents", "armor", "weapons", "field-kits", "vehicles"]
     }
   ]
 }

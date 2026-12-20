@@ -52,12 +52,22 @@ export const HEAVY_WEAPON = () => group("heavy", "Considered Heavy Weapon", [
   opt("Does not count as", 0), opt("Counts as", 10, { heavy: true })
 ]);
 
+/** Breaching (Sentius v0.8): gets through hardened armor. */
+export const BREACHING = () => group("breaching", "Considered Breaching Weapon", [
+  opt("Does not count as", 0), opt("Counts as", 10, { breaching: true })
+]);
+
 export const ARMOR_RATING = () => group("ar", "Armor Rating", [
   opt("AR +1", 3, { ar: 1 }), opt("AR +2", 5, { ar: 2 }), opt("AR +3", 7, { ar: 3 }), opt("AR +4", 9, { ar: 4 })
 ]);
 
 export const HEAVY_ARMOR = () => group("heavyArmor", "Considered Heavy Armor", [
   opt("Does not count as", 0), opt("Counts as", 10, { heavyArmor: true })
+]);
+
+/** Hardened (Sentius v0.8): only Breaching weapons get through. */
+export const HARDENED_ARMOR = () => group("hardenedArmor", "Considered Hardened Armor", [
+  opt("Does not count as", 0), opt("Counts as", 10, { hardenedArmor: true })
 ]);
 
 /** A creation's attributes and resistances (servants, warriors, golems, plant warriors). */
@@ -229,7 +239,7 @@ export const POWERS = {
         [TARGETS(), DURATION()]),
       P("mysticArmor", "Mystic Armor", "C", 7,
         "The targets gain an extra layer of armor.",
-        [TARGETS(), DURATION(), ARMOR_RATING(), HEAVY_ARMOR()]),
+        [TARGETS(), DURATION(), ARMOR_RATING(), HEAVY_ARMOR(), HARDENED_ARMOR()]),
       P("deflect", "Deflect", "D", 8,
         "Deflect one ranged attack a round: the first ranged attack against each target is at disadvantage.",
         [TARGETS(), DURATION()]),
@@ -252,7 +262,7 @@ export const POWERS = {
         [RADIUS(), DURATION()]),
       P("vacuum", "Vacuum", "C", 3,
         "The air vanishes and rushes back with a pop, damaging the targets. Resisted with Reflex.",
-        [TARGETS(), DAMAGE(), HEAVY_WEAPON()], { resist: "reflex", attack: true }),
+        [TARGETS(), DAMAGE(), HEAVY_WEAPON(), BREACHING()], { resist: "reflex", attack: true }),
       P("choke", "Choke", "D", 15,
         "The targets can't breathe and take a wound at the end of each turn. A Fortitude check when cast, and again each round.",
         [TARGETS(), DURATION()], { resist: "fortitude" }),
@@ -271,7 +281,7 @@ export const POWERS = {
         [RADIUS(), DURATION()]),
       P("earthenSpikes", "Earthen Spikes", "D", 6,
         "Spikes burst from the ground, impaling everything in the radius.",
-        [RADIUS(), DURATION(), DAMAGE(), HEAVY_WEAPON()], { attack: true }),
+        [RADIUS(), DURATION(), DAMAGE(), HEAVY_WEAPON(), BREACHING()], { attack: true }),
       P("earthWall", "Earth Wall", "E", 13,
         "A wall of loose earth rises from the ground.",
         [DURATION(), WALL_SIZE()]),
@@ -288,10 +298,10 @@ export const POWERS = {
         [TARGETS(), HEALS()], { cauterize: true }),
       P("fireBolt", "Fire Bolt", "C", 3,
         "Hurl a bolt of flame; it may set surfaces on fire.",
-        [TARGETS(), DAMAGE(), HEAVY_WEAPON()], { attack: true }),
+        [TARGETS(), DAMAGE(), HEAVY_WEAPON(), BREACHING()], { attack: true }),
       P("fireball", "Fireball", "D", 8,
         "A ball of fire explodes across the radius; it may set surfaces on fire.",
-        [RADIUS(), DAMAGE(), HEAVY_WEAPON()], { attack: true }),
+        [RADIUS(), DAMAGE(), HEAVY_WEAPON(), BREACHING()], { attack: true }),
       P("firewall", "Firewall", "E", 13,
         "A burning wall blocks line of sight; moving through it deals 1 wound.",
         [DURATION(), WALL_SIZE()]),
@@ -308,7 +318,7 @@ export const POWERS = {
         [RADIUS(), DURATION()]),
       P("shockBolt", "Shock Bolt", "C", 3,
         "A bolt of lightning leaps from your hand.",
-        [TARGETS(), DAMAGE(), HEAVY_WEAPON()], { attack: true }),
+        [TARGETS(), DAMAGE(), HEAVY_WEAPON(), BREACHING()], { attack: true }),
       P("aura", "Aura", "D", 18,
         "The targets glow with a bright aura: −2 to every attack against them.",
         [TARGETS()]),
@@ -317,7 +327,7 @@ export const POWERS = {
         [RADIUS(), DURATION()]),
       P("lightningArc", "Lightning Arc", "F", 8,
         "Arcs of lightning strike everyone nearby.",
-        [RADIUS(), DAMAGE(), HEAVY_WEAPON()], { attack: true })
+        [RADIUS(), DAMAGE(), HEAVY_WEAPON(), BREACHING()], { attack: true })
     ],
     lore: [
       P("bolsterKnowledge", "Bolster Knowledge", "A", 8, "Advantage on one Knowledge skill."),
@@ -368,7 +378,7 @@ export const POWERS = {
         "Grow gills along your neck: breathe air and water.", [DURATION()], { self: true }),
       P("waterBolt", "Water Bolt", "C", 3,
         "Hurl a bolt of water at a target.",
-        [TARGETS(), DAMAGE(), HEAVY_WEAPON()], { attack: true }),
+        [TARGETS(), DAMAGE(), HEAVY_WEAPON(), BREACHING()], { attack: true }),
       P("callRain", "Call Rain", "D", 21, "Rain clouds gather and the area gets a short downpour."),
       P("waterWall", "Water Wall", "E", 13,
         "A wall of water: −4 to all actions moving through it, −6 to ranged attacks through it.",

@@ -7,7 +7,7 @@
   "system": {
     "description": "<p>Heavy plates fitted to a body: maximum protection for the most hindrance of movement.</p>",
     "legal": true,
-    "ar": 4,
+    "ar": 5,
     "size": "large",
     "evasion": -3,
     "cost": {

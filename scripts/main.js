@@ -5,24 +5,22 @@
  * its shared PENTRA config, so changing the attributes and skills here (before any document is prepared) gives
  * every character and NPC real fields for them.
  */
-import { PENTRA } from "./core.js";
+import { PENTRA, Rolls } from "./core.js";
 import { MODULE, SYSTEM, SENTIUS, NEW_SKILLS, REMOVED_SKILLS } from "./config.js";
 import * as rules from "./rules.js";
 import * as models from "./models.js";
 import { SentiusItem } from "./documents.js";
-import { registerCheckHooks, center } from "./checks.js";
+import { registerCheckHooks } from "./checks.js";
 import * as Powers from "./powers.js";
 import * as Enchant from "./enchant.js";
-import { SentiusCharacterSheet } from "./sheets/character-sheet.js";
+import { SentiusCharacterSheet, SentiusNPCSheet } from "./sheets/character-sheet.js";
 import { PowerCaster } from "./apps/caster.js";
 
 /* -------------------------------------------------------------------------- */
 /*  Rules additions to the core config                                        */
 /* -------------------------------------------------------------------------- */
 
-/** The Power attribute governs the arcane and divine powers (p. 4). */
-PENTRA.attributes.power = "SENTIUS.Attribute.power";
-/** Occult (Knowledge) and one Power skill per arcane, combined and deity skill (pp. 4–5). */
+/** One Power skill per arcane, combined and deity skill (pp. 4–5). Power, Occult and the Drain Die are core. */
 Object.assign(PENTRA.skills, NEW_SKILLS);
 /** Driving, Piloting, Electronics and Hacking aren't used in Sentius (p. 5). */
 for (const key of REMOVED_SKILLS) delete PENTRA.skills[key];
@@ -41,7 +39,7 @@ Hooks.once("init", () => {
   game.sentius = {
     config: SENTIUS, rules, powers: Powers, enchant: Enchant,
     caster: actor => new PowerCaster(actor).render({ force: true }),
-    center
+    center: actor => Rolls.center(actor)
   };
 
   // Documents and data models (the core registered its own during its init, which ran first).
@@ -50,11 +48,13 @@ Hooks.once("init", () => {
     character: models.SentiusCharacterModel,
     npc: models.SentiusNPCModel
   });
-  CONFIG.Actor.trackableAttributes.character.value.push("drainDie.value");
 
   const { DocumentSheetConfig } = foundry.applications.apps;
   DocumentSheetConfig.registerSheet(Actor, MODULE, SentiusCharacterSheet, {
     types: ["character"], makeDefault: true, label: "SENTIUS.Sheet.Character"
+  });
+  DocumentSheetConfig.registerSheet(Actor, MODULE, SentiusNPCSheet, {
+    types: ["npc"], makeDefault: true, label: "SENTIUS.Sheet.NPC"
   });
 
   registerCheckHooks();
@@ -66,8 +66,6 @@ Hooks.once("ready", async () => {
   if (game.user.isGM && game.modules.get("pentra-edgeliner-foundry-vtt")?.active) {
     ui.notifications.warn(game.i18n.localize("SENTIUS.OtherSetting"), { permanent: true });
   }
-  // Sentius uses the Drain Die, so diseases and talents should offer it.
-  if (game.user.isActiveGM && !game.settings.get(SYSTEM, "showDrainDie")) await game.settings.set(SYSTEM, "showDrainDie", true);
 });
 
 /* -------------------------------------------------------------------------- */

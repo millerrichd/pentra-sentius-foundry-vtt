@@ -8,4 +8,4 @@ export * as CoreRules from "../../../systems/pentra-core-foundry-vtt/modules/rul
 export * as Rolls from "../../../systems/pentra-core-foundry-vtt/modules/rolls.js";
 export * as CoreModels from "../../../systems/pentra-core-foundry-vtt/modules/models.js";
 export { PentraItem } from "../../../systems/pentra-core-foundry-vtt/modules/documents.js";
-export { PentraCharacterSheet } from "../../../systems/pentra-core-foundry-vtt/modules/sheets/actor-sheet.js";
+export { PentraCharacterSheet, PentraNPCSheet } from "../../../systems/pentra-core-foundry-vtt/modules/sheets/actor-sheet.js";

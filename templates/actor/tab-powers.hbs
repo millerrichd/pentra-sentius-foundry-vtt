@@ -4,24 +4,40 @@
     <div class="power-summary">
       <div class="stat">
         <label>{{localize "SENTIUS.Power.Tradition"}}</label>
+        {{#if p.npc}}
+        <select class="tradition-select" {{#unless @root.editable}}disabled{{/unless}} data-tooltip="{{localize 'SENTIUS.Power.NpcTraditionTip'}}">
+          <option value="" {{#unless p.tradition}}selected{{/unless}}>—</option>
+          {{selectOptions p.traditions selected=p.tradition}}
+        </select>
+        {{else}}
         <strong>{{#if p.traditionLabel}}{{p.traditionLabel}}{{else}}—{{/if}}</strong>
+        {{/if}}
       </div>
       <div class="stat">
-        <label>{{localize "SENTIUS.Attribute.power"}}</label>
+        <label>{{localize "PENTRA.Attribute.power"}}</label>
         <strong>{{p.attribute}}</strong>
         <span class="hint" data-tooltip="{{localize 'SENTIUS.Power.PABHint'}}">PAB {{p.pab}}</span>
       </div>
       <div class="stat">
         <label>{{localize "PENTRA.Trait.drainDie"}}</label>
+        {{#if p.npc}}
+        <span class="drain-dice">
+          <select name="system.drainDie.value" data-dtype="Number" {{#unless @root.editable}}disabled{{/unless}}>{{selectOptions @root.npcPower.drainValues selected=@root.system.drainDie.value}}</select>
+          <span class="sep">/</span>
+          <select name="system.drainDie.max" data-dtype="Number" data-tooltip="{{localize 'PENTRA.Max'}}" {{#unless @root.editable}}disabled{{/unless}}>{{selectOptions @root.npcPower.drainMaxes selected=@root.system.drainDie.max}}</select>
+        </span>
+        {{else}}
         <strong class="{{#if p.drain.empty}}warning{{/if}}">{{p.drain.value}} / {{p.drain.max}}</strong>
-        <button type="button" class="icon-btn" data-action="center" {{#if p.drain.full}}disabled{{/if}} data-tooltip="{{localize 'SENTIUS.Drain.CenterHint'}}"><i class="fa-solid fa-spa"></i> {{localize "SENTIUS.Drain.Center"}}</button>
+        {{/if}}
+        <button type="button" class="icon-btn" data-action="center" {{#if p.drain.full}}disabled{{/if}} data-tooltip="{{localize 'PENTRA.Downtime.CenterHint'}}"><i class="fa-solid fa-spa"></i> {{localize "PENTRA.Downtime.Center"}}</button>
+        {{#if p.npc}}<button type="button" class="icon-btn" data-action="npcRest" {{#if p.drain.full}}disabled{{/if}} data-tooltip="{{localize 'PENTRA.NpcPowers.RestHint'}}"><i class="fa-solid fa-bed"></i> {{localize "PENTRA.NpcPowers.Rest"}}</button>{{/if}}
       </div>
     </div>
     <p class="hint">{{localize "SENTIUS.Drain.RestHint"}}</p>
   </section>
 
   {{#unless p.tradition}}
-  <p class="notice"><i class="fa-solid fa-circle-info"></i> {{localize "SENTIUS.Power.NoTraditionHint"}}</p>
+  <p class="notice"><i class="fa-solid fa-circle-info"></i> {{#if p.npc}}{{localize "SENTIUS.Power.NpcTraditionHint"}}{{else}}{{localize "SENTIUS.Power.NoTraditionHint"}}{{/if}}</p>
   {{else}}
 
   {{#if (eq p.tradition "divine")}}

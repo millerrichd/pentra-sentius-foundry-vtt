@@ -23,7 +23,9 @@ SENTIUS.powerLists = {
  */
 SENTIUS.traditions = {
   arcane: { label: "SENTIUS.Tradition.arcane", lists: ["arcane", "combined"] },
-  divine: { label: "SENTIUS.Tradition.divine", lists: ["deity", "combined"] }
+  divine: { label: "SENTIUS.Tradition.divine", lists: ["deity", "combined"] },
+  /** NPCs only (no Power talent gives it): creatures that cast from Of Combined alone, like the Bestiary's dragons. */
+  combined: { label: "SENTIUS.Tradition.combined", lists: ["combined"], npcOnly: true }
 };
 
 /** Power ratings, in the order skill ranks unlock them: rank 1 A, rank 2 A–B … rank 6 A–F (p. 9). */
@@ -35,9 +37,8 @@ export const POWER_SKILLS = Object.fromEntries(
     Object.keys(skills).map(id => [`${SENTIUS.powerLists[list].prefix}${id}`, { list, id }]))
 );
 
-/** Every skill this module adds to the core list: Occult (Knowledge) and the 22 Power skills. */
+/** Every skill this module adds to the core list: the 22 Power skills (Occult is a core skill since core v0.12). */
 export const NEW_SKILLS = {
-  occult: { attribute: "knowledge", label: "SENTIUS.Skill.occult" },
   ...Object.fromEntries(Object.entries(POWER_SKILLS).map(([key, { list }]) => [key, {
     attribute: "power", label: `SENTIUS.Skill.${key}`, power: list
   }]))

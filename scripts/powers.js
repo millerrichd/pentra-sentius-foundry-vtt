@@ -55,7 +55,11 @@ function effectLines(power, effects, pab, { success, wounds }) {
   if (effects.back) lines.push(fmt("SENTIUS.Effect.Back", { amount: pab, unit: unit(effects.back) }));
   if (effects.wall) lines.push(fmt("SENTIUS.Effect.Wall", { size: effects.wall }));
   if (effects.pace) lines.push(fmt("SENTIUS.Effect.Pace", { band: band(effects.pace) }));
-  if (effects.ar) lines.push(fmt("SENTIUS.Effect.Armor", { ar: effects.ar * (effects.heavyArmor ? 2 : 1), heavy: effects.heavyArmor ? ` (${loc("SENTIUS.Effect.Heavy")})` : "" }));
+  if (effects.ar) {
+    const tags = [effects.heavyArmor && loc("SENTIUS.Effect.Heavy"), effects.hardenedArmor && loc("SENTIUS.Effect.Hardened")].filter(Boolean);
+    lines.push(fmt("SENTIUS.Effect.Armor", { ar: effects.ar * (effects.heavyArmor ? 2 : 1), heavy: tags.length ? ` (${tags.join(", ")})` : "" }));
+    if (effects.hardenedArmor) lines.push(loc("SENTIUS.Effect.HardenedNote"));
+  }
   if (effects.heal) lines.push(fmt(power.cauterize ? "SENTIUS.Effect.Cauterize" : "SENTIUS.Effect.Heal", { n: effects.heal }));
   if (effects.stats) lines.push(fmt("SENTIUS.Effect.Stats", { stats: effects.stats }));
   if (effects.skillBonus) lines.push(fmt("SENTIUS.Effect.SkillBonus", { n: effects.skillBonus }));
@@ -66,7 +70,7 @@ function effectLines(power, effects, pab, { success, wounds }) {
   }
   if (effects.damage) {
     const d = effects.damage;
-    const profile = `${d.wounds} (${loc(PENTRA.increments[d.increment])})${d.heavy ? " ×2" : ""}`;
+    const profile = `${d.wounds}${d.heavy ? "×2" : ""} (${loc(PENTRA.increments[d.increment])})${d.breaching ? ` · ${loc("PENTRA.Weapon.BreachingShort")}` : ""}`;
     if (power.weapon) lines.push(fmt("SENTIUS.Effect.Weapon", { profile }));
     else if (success) lines.push(fmt("SENTIUS.Effect.Damage", { wounds, profile }));
   }
@@ -138,7 +142,7 @@ export async function castPower(actor, sel, picks, { name = null } = {}) {
     rolls: [drainRoll],
     flags: {
       // Core's "Apply" button reads this, so armor and durability work as for any attack.
-      [SYSTEM]: dmg > 0 ? { damage: { wounds: dmg, location: "torso", locationLabel: loc(PENTRA.hitLocations.torso.label) } } : {},
+      [SYSTEM]: dmg > 0 ? { damage: { wounds: dmg, piercing: R.armorPiercing({ increment: effects.damage.increment, tn, total }), location: "torso", locationLabel: loc(PENTRA.hitLocations.torso.label), breaching: !!effects.damage.breaching } } : {},
       [MODULE]: {
         power: power.name, wounds: dmg, direct: !!power.ignoresArmor, heal: healing, cauterize: !!power.cauterize,
         resistMod: effects.resist ?? 0

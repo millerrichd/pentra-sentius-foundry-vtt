@@ -108,9 +108,16 @@ test("casting problems: tradition, training, rating, drain", () => {
 test("damage powers carry a damage profile; Mockery ignores armor", () => {
   const bolt = R.getPower("com_fire", "fireBolt");
   const picks = pick(bolt, { targets: "2 Targets", damage: "2 Wounds (even)", heavy: "Counts as" });
-  assert.deepEqual(R.powerEffects(bolt, picks).damage, { wounds: 2, increment: "even", heavy: true });
+  assert.deepEqual(R.powerEffects(bolt, picks).damage, { wounds: 2, increment: "even", heavy: true, breaching: false });
   assert.equal(R.constructionPoints(bolt, picks), 3 + 5 + 10 + 10);
   assert.ok(R.getPower("arc_communication", "mockery").ignoresArmor);
+  // Sentius v0.8: Breaching is its own 10 CP option, on six of the damage powers.
+  const breach = pick(bolt, { targets: "2 Targets", damage: "2 Wounds (even)", breaching: "Counts as" });
+  assert.equal(R.powerEffects(bolt, breach).damage.breaching, true);
+  assert.equal(R.constructionPoints(bolt, breach), 3 + 5 + 10 + 10);
+  assert.ok(!R.getPower("arc_communication", "mockery").groups.some(g => g.key === "breaching"), "Mockery can't breach");
+  assert.ok(R.getPower("com_water", "waterBolt").groups.some(g => g.key === "breaching"), "Water Bolt can breach");
+  assert.ok(R.getPower("arc_protection", "mysticArmor").groups.some(g => g.key === "hardenedArmor"), "Mystic Armor can be hardened");
   // A servant's damage is its own attack, not something the cast deals.
   const warrior = R.getPower("arc_creation", "createWarrior");
   assert.ok(warrior.weapon && !warrior.attack);
@@ -134,7 +141,7 @@ test("healing powers: Healing and Cauterize", () => {
 test("completePicks keeps valid picks and fills the rest", () => {
   const power = R.getPower("arc_protection", "mysticArmor");
   const picks = R.completePicks(power, { ar: 2, duration: 99, bogus: 1 });
-  assert.deepEqual(picks, { targets: 0, duration: 0, ar: 2, heavyArmor: 0 });
+  assert.deepEqual(picks, { targets: 0, duration: 0, ar: 2, heavyArmor: 0, hardenedArmor: 0 });
   assert.deepEqual(R.normalizePicks({ ar: "2", nested: { x: 1 } }), { ar: 2 });
 });
 
@@ -148,7 +155,8 @@ test("dice step along d4…d12", () => {
 test("wounds counted past the TN", () => {
   assert.equal(R.countWounds({ base: 1, increment: "odd", tn: 9, total: 8 }), 0);
   assert.equal(R.countWounds({ base: 1, increment: "odd", tn: 9, total: 13 }), 3);
-  assert.equal(R.countWounds({ base: 2, increment: "every", tn: 9, total: 11, heavy: true }), 8);
+  assert.equal(R.countWounds({ base: 2, increment: "every", tn: 9, total: 11, heavy: true }), 6, "heavy doubles the base, not success wounds");
+  assert.equal(R.countWounds({ base: 2, increment: "every", tn: 9, total: 20 }), 6, "success wounds cap at +4");
 });
 
 test("enchanting: weapons and armor only, permanent costs a level of Power", () => {
@@ -187,4 +195,9 @@ test("languages: the native tongue is named for the ancestry, with Eltarus 3 gra
   // No languages at all.
   assert.deepEqual(R.languagesForAncestry([], "plisk").map(l => l.name), ["Plisk", "Eltarus"]);
   assert.equal(Object.keys(SENTIUS.languages).length, 7);
+});
+
+test("core v0.13: Armor Piercing past the +4 success cap", () => {
+  assert.equal(R.armorPiercing({ increment: "every", tn: 7, total: 12 }), 1);
+  assert.equal(R.armorPiercing({ increment: "odd", tn: 6, total: 20 }), 3);
 });

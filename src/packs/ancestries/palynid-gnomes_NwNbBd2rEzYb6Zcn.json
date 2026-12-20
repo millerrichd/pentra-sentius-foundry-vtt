@@ -7,7 +7,7 @@
   "system": {
     "description": "<p>Nature-loving short folk of the Nuso Forest who, with the Satyr that came through a portal to escape their lands, hold out in the southern reaches, singing songs and worshipping nature. Not craftsmen like the Talmac, they are skilled in medicine and survival.</p><p><strong>Features:</strong> Attribute Boost: Intellect.</p><p>Language: Lynid at 4, and Eltarus at 3 (set when the ancestry is added).</p>",
     "attributeBoost": "intellect",
-    "size": "medium"
+    "size": "small"
   },
   "effects": [],
   "folder": null,

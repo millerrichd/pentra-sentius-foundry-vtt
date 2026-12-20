@@ -15,14 +15,24 @@ export function stepDie(faces, delta, { min = 0, max = 12 } = {}) {
   return clamp(USAGE[clamp(i + delta, 0, USAGE.length - 1)], min, max);
 }
 
-/** Wounds from a roll: the base, plus one per odd/even/every number past the TN. Heavy doubles. 0 on a miss. */
+/** Wounds from a roll: the base, plus one per odd/even/every number past the TN. Heavy doubles the base only (core v0.11); success wounds cap at +4 (core v0.12). 0 on a miss. */
 export function countWounds({ base, increment, tn, total, heavy = false }) {
   if (total < tn) return 0;
   let extra = 0;
   for (let n = tn + 1; n <= total; n++) {
     if (increment === "every" || (increment === "odd" && n % 2 === 1) || (increment === "even" && n % 2 === 0)) extra++;
   }
-  return (base + extra) * (heavy ? 2 : 1);
+  return base * (heavy ? 2 : 1) + Math.min(extra, 4); // success wounds cap at +4 (core v0.12)
+}
+
+/** Armor Piercing (core v0.13): each success past the +4 cap lowers the target's AR by 1 for this hit. 0 on a miss. */
+export function armorPiercing({ increment, tn, total }) {
+  if (total < tn) return 0;
+  let extra = 0;
+  for (let n = tn + 1; n <= total; n++) {
+    if (increment === "every" || (increment === "odd" && n % 2 === 1) || (increment === "even" && n % 2 === 0)) extra++;
+  }
+  return Math.max(extra - 4, 0);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -97,7 +107,7 @@ export function powerEffects(power, picks) {
   const effects = {};
   for (const g of power.groups) Object.assign(effects, g.options[picks[g.id]]?.effect ?? {});
   if (effects.wounds && (power.attack || power.weapon)) {
-    effects.damage = { wounds: effects.wounds, increment: effects.increment ?? "odd", heavy: !!effects.heavy };
+    effects.damage = { wounds: effects.wounds, increment: effects.increment ?? "odd", heavy: !!effects.heavy, breaching: !!effects.breaching };
   }
   // A power that names its resistance but has no Resistance group (Vacuum, Choke) is resisted at +0.
   if (power.resist && effects.resist === undefined) effects.resist = 0;

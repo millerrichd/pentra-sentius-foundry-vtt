@@ -1,11 +1,7 @@
 {
   "SENTIUS": {
     "OtherSetting": "Pentra: Sentius and Pentra: Edgeliner are both active. They are separate settings: enable only one per world.",
-    "Attribute": {
-      "power": "Power"
-    },
     "Skill": {
-      "occult": "Occult",
       "arc_communication": "Communication",
       "arc_creation": "Creation",
       "arc_detection": "Detection",
@@ -30,7 +26,8 @@
       "dei_spirit": "Spirit"
     },
     "Sheet": {
-      "Character": "Sentius Character Sheet"
+      "Character": "Sentius Character Sheet",
+      "NPC": "Sentius NPC Sheet"
     },
     "List": {
       "arcane": "Of Arcane",
@@ -39,7 +36,8 @@
     },
     "Tradition": {
       "arcane": "Arcane",
-      "divine": "Divine"
+      "divine": "Divine",
+      "combined": "Combined only"
     },
     "Language": {
       "arni": "Arni",
@@ -80,7 +78,9 @@
       "PABHint": "Power Attribute Bonus: durations (and how far back Mind's Lore reaches) are multiplied by it. At d12+0 duration powers have no effect.",
       "RatingHint": "Skill rank 1 unlocks A-rated powers, rank 2 A–B … rank 6 A–F.",
       "TrainHint": "Put ranks into a Power skill on the Skills tab to use its powers.",
-      "Untrained": "Not yet trained"
+      "Untrained": "Not yet trained",
+      "NpcTraditionHint": "Choose this creature's tradition to cast: Arcane (Of Arcane and Of Combined), Divine (Of Deity and Of Combined) or Combined only (Of Combined, like the Bestiary's dragons). Then put ranks into its Power skills on the Stats tab (show all skills).",
+      "NpcTraditionTip": "An NPC has no Power talent: its tradition is set here."
     },
     "Deity": {
       "Label": "Deity",
@@ -89,13 +89,8 @@
     },
     "Drain": {
       "Short": "Drain",
-      "Center": "Center",
-      "CenterHint": "Centering: 10 minutes of meditation recovers one size of Drain Die.",
       "RestHint": "A night of rest (Camp, or a Day of rest on the Downtime tab) recovers all lost Drain.",
-      "Centered": "{name} centers for 10 minutes: Drain Die {from} → {to}.",
-      "Full": "{name}'s Drain Die is already at its maximum.",
-      "Rested": "{name} rests for the night and recovers all lost Drain (Drain Die {die}).",
-      "RestNote": "Also recovers all lost Drain, and ends enchantments made until dawn."
+      "RestNote": "Also ends enchantments made until dawn."
     },
     "Caster": {
       "Title": "Power Builder",
@@ -160,7 +155,9 @@
       "AnyResistance": "the resistance the GM names",
       "Damage": "Deals {wounds} wounds: {profile}",
       "Weapon": "Its attack: {profile}.",
-      "IgnoresArmor": "Ignores armor."
+      "IgnoresArmor": "Ignores armor.",
+      "Hardened": "hardened",
+      "HardenedNote": "Hardened: only Breaching weapons get through it."
     },
     "Enchant": {
       "Button": "Enchant an item",

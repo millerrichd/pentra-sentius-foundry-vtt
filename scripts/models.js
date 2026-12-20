@@ -25,11 +25,15 @@ function addSentiusArmor(system) {
   system.sentiusArmor = { enchanted, shield, blocking: blocking.map(i => i.name) };
 }
 
-/** The Power talent sets the tradition; a Powers: Divine character worships a deity (an actor flag). */
+/**
+ * The Power talent sets the tradition; an NPC has none, so the GM picks it on the Powers tab (an actor flag).
+ * A Powers: Divine caster worships a deity (an actor flag).
+ */
 function prepareSentius(system) {
   const actor = system.parent;
   const talent = actor?.items.find(i => i.type === "talent" && i.getFlag(MODULE, "power"));
-  system.powerTradition = talent?.getFlag(MODULE, "power") ?? null;
+  const chosen = actor?.type === "npc" ? actor.getFlag(MODULE, "tradition") : null;
+  system.powerTradition = talent?.getFlag(MODULE, "power") ?? (SENTIUS.traditions[chosen] ? chosen : null);
   system.deity = actor?.getFlag(MODULE, "deity") ?? null;
 }
 
